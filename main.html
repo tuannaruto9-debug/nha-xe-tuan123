@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nhà Xe Thông Minh (Smart Parking)</title>
+    <link rel="stylesheet" href="/suppor/hotro.css">
+</head>
+<body>
+     <div class="khung-chinh">
+        
+        <!-- Header -->
+        <header class="dau-trang">
+            <h1>
+                </svg>
+                Hệ Thống Nhà Xe Thông Minh của Đinh Thái Tuấn
+            </h1>
+            <p>Kiểm soát xe ra vào và giám sát</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="noi-dung-chinh">
+            
+            <!-- Cột 1: Bảng Điều Khiển Thời Gian Thực (Dashboard) -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+                <h2 class="tieu-de-phan">Trạng Thái Tổng Thể</h2>
+
+                <!-- Hiển thị sức chứa tổng -->
+                <div class="the-thong-tin the-tong-quan">
+                    <p>Tổng Chỗ Đỗ (Đang đỗ / Tổng)</p>
+                    <div id="capacity-display">0 / 0</div>
+                    <div class="khung-thanh-tien-trinh">
+                        <div id="progress-bar" class="thanh-tien-trinh" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Trạng thái 4 Khu Vực -->
+                <h3 class="tieu-de-khu-vuc">Trạng Thái Từng Khu Vực</h3>
+                <div id="zone-status-container" class="khung-trang-thai-khu-vuc">
+                    <!-- Zone status cards will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Cột 2: Cổng Kiểm Soát Ra Vào và Camera -->
+            <div>
+                <h2 class="tieu-de-phan">Cổng Kiểm Soát (LPR Mô Phỏng)</h2>
+
+                <div class="the-thong-tin">
+                    <div class="nhom-nhap-lieu">
+                        <label for="plate-input">
+                            Nhập Biển Số Xe (Ví dụ: 30A-123.45)
+                        </label>
+                        <input type="text" id="plate-input" placeholder="Biển số" 
+                               maxlength="10">
+                    </div>
+
+                    <div id="message-box" class="hop-thong-bao" style="display: none;"></div>
+
+                    <div class="nhom-nut">
+                        <button id="entry-button" onclick="handleEntry()" class="nut-hanh-dong">
+                            Xe Vào (Check-In)
+                        </button>
+                        
+                        <button id="exit-button" onclick="handleExit()" class="nut-hanh-dong">
+                            </svg>
+                            Xe Ra (Check-Out)
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Khu vực Camera -->
+                <div class="the-camera">
+                    <h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" style="height: 24px; width: 24px; margin-right: 8px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.555-4.555A.75.75 0 0121 6v12a.75.75 0 01-1.445.445L15 14m-5 4v-4a1 1 0 00-1-1H3a1 1 0 00-1 1v4a1 1 0 001 1h6a1 1 0 001-1z" />
+                        </svg>
+                        Quan Sát Camera Trực Tiếp
+                    </h3>
+                    <div id="camera-view-container">
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+
+    <script src="/suppor/thaotac.js"></script>
+</body>
+</html>
